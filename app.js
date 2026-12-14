@@ -5,7 +5,9 @@
 // (geocodificate via Nominatim). La ✕ NON cancella più i dati: aggiorna il
 // piano PER GIORNO tramite i preferiti (segnalibri); le esclusioni sono
 // reversibili e viaggiano in Esporta/Importa stato; data.js è il seed iniziale.
-import { luoghi } from "./data.js";
+// v in query: senza, il browser continua a usare la vecchia copia di data.js
+// in cache e le modifiche alla demo non si vedono (caso: luoghi tolti).
+import { luoghi } from "./data.js?v=10";
 
 const mapEl = document.getElementById("map");
 const listEl = document.getElementById("list");
