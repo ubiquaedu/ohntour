@@ -56,6 +56,7 @@ const STORAGE_ESCLUSIONI = "mytour-esclusioni-v1";
 // data.js. La ✕ NON tocca più questi dati (l'esclusione è per giornata e
 // reversibile); gli id restano qui e si riprendono con «↺ Ripristina».
 const STORAGE_IMPORTATI = "mytour-dati-importati-v1";
+const STORAGE_DEMO_NASCOSTA = "mytour-demo-nascosta-v1"; // "1" = demo spenta (dopo Svuota dati)
 // etichette dei giorni per i contatori («★ sabato: N»)
 const ETICHETTA_GIORNO = { ven: "venerdì", sab: "sabato", dom: "domenica" };
 const NAPOLI = [40.849, 14.25];
@@ -174,7 +175,18 @@ function salvaEsclusioni() {
 // Dati risultanti dall'ultimo import (preferiti.php o file HTML): fonte primaria,
 // ha priorità su data.js. Se non c'è nessun import si usa data.js (seed).
 function luoghiBase() {
-  return datiImportati ?? luoghi;
+  if (datiImportati) return datiImportati;
+  // DEMO pubblica (data.js): visibile a chi apre il sito senza import — per
+  // esempio dai visitatori del curriculum. Dopo «🗑 Svuota dati» l'admin
+  // riparte VUOTO lo stesso (flag in localStorage), pronto per l'import.
+  if (localStorage.getItem(STORAGE_DEMO_NASCOSTA) === "1") return [];
+  return luoghi;
+}
+
+// true quando la lista mostrata è la demo di data.js (nessun import attivo)
+function usaDemo() {
+  return !datiImportati && luoghi.length > 0 &&
+    localStorage.getItem(STORAGE_DEMO_NASCOSTA) !== "1";
 }
 
 function caricaImportati() {
@@ -381,7 +393,9 @@ async function immagineSeEsiste(codice) {
 // Ritorna {aggiornati, aggiunti, senzaCoord, messaggi} — i messaggi elencano
 // solo ciò che va verificato (senzaCoord) + miniature incorporate.
 async function applicaImport(estrazione, fotoPerCodice = new Map()) {
-  if (!datiImportati) datiImportati = luoghi.map((l) => ({ ...l }));
+  // l'import parte SEMPRE da zero: data.js è solo la demo pubblica e non
+  // deve restare in lista come se fossero luoghi dell'utente
+  if (!datiImportati) datiImportati = [];
   const base = datiImportati;
   const indice = new Map(base.map((l, i) => [normalizzaTitolo(l.title), i]));
   const aggiornati = [];
@@ -1630,12 +1644,16 @@ importaStatoBtn.addEventListener("click", () => importaStatoInput.click());
 
 // «🗑 Svuota dati»: riparte pulito per la nuova edizione (richiesta utente:
 // «di anno in anno si ricomincia pulito»). Cancella TUTTI i dati locali
-// (dati importati, correzioni, segnalibri, esclusioni): data.js vuoto non
-// mostra nulla; la lista si ripopola con l'import. Con conferma.
+// (dati importati, correzioni, segnalibri, esclusioni) e SPEGNE la demo
+// pubblica di data.js, cosí l'app resta vuota per la nuova edizione; la lista
+// si ripopola con l'import. Con conferma.
 svuotaDatiBtn.addEventListener("click", () => {
   if (!confirm("Svuotare tutti i dati?\nL'app riparte vuota.\nSi ricarica con l'import.")) return;
   for (const k of [STORAGE_IMPORTATI, STORAGE_KEY, STORAGE_SCELTE, STORAGE_ESCLUSIONI])
     localStorage.removeItem(k);
+  // dopo lo svuotamento l'app resta vuota: la demo pubblica non deve
+  // riapparire al posto dei dati dell'edizione nuova
+  localStorage.setItem(STORAGE_DEMO_NASCOSTA, "1");
   location.replace(location.pathname); // riparte pulito (senza ?reset=1 in cronologia)
 });
 
@@ -1679,6 +1697,8 @@ map.on("popupopen", (e) => {
 });
 
 // ---------- avvio ----------
+const badgeDemoEl = document.getElementById("badgeDemo");
+if (badgeDemoEl) badgeDemoEl.hidden = !usaDemo();
 aggiornaAdminUI();
 renderLista();
 refreshConflitti();

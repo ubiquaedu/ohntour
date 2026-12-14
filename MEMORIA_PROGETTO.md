@@ -11,8 +11,10 @@
 - Mini app web **statica**: mappa OpenStreetMap (Leaflet 1.9.4 via CDN) dei
   luoghi del tour Open House Napoli. **La fonte dei dati è l'IMPORT**
   (preferiti dal sito openhousenapoli.org o file HTML «My tour» salvato dal
-  browser). `data.js` è VUOTO di proposito (`luoghi = []`): senza import
-  l'app parte con la lista vuota.
+  browser). `data.js` contiene la DEMO PUBBLICA (dal 14/12/2026): 10 luoghi
+  pubblici e famosi di Napoli dalla lista OHN 2026, senza case private né
+  luoghi non raggiungibili. Chi apre il sito senza import vede la demo con
+  il badge «Demo · Napoli»; l'import la sostituisce (e parte da zero).
 - **Layout**: header con ricerca e campo 🔒 password; **#adminBar** subito
   sotto (nascosta fino allo sblocco); sotto, griglia PC **mappa a sinistra,
   lista a destra** (mobile: mappa sopra, lista sotto, pagina che scrolla).
@@ -72,7 +74,7 @@
 - `index.html` — header, #adminBar, #posizionaBanner, layout (mappa+lista).
 - `style.css` — dark responsive; media query ≤980px impila le colonne.
 - `app.js` — tutta la logica (moduli ES).
-- `data.js` — `export const luoghi = []` (vuoto: commento spiega).
+- `data.js` — demo pubblica (10 luoghi di Napoli); badge «Demo · Napoli».
 - `assets/` — miniature `ohn-<codice>.jpg` (+ quelle dell'OCR storico).
 - `mytour.png` — sorgente OCR storica (non richiesta dal sito).
 - `_strumenti/` — utility di build (geocode.py, importa_preferiti.py,

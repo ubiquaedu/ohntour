@@ -4,8 +4,9 @@ Mini app web statica: **mappa OpenStreetMap** (Leaflet) dei luoghi del tour
 Open House Napoli. **La fonte dei dati è l'IMPORT**: preferiti direttamente
 dal sito Open House (o dal file HTML «My tour» salvato dal browser). L'app
 non contiene riferimenti all'edizione: luoghi, date e orari cambiano a ogni
-edizione e vivono solo nei dati importati (`data.js` è vuoto: seed di
-riserva, non usato quando esiste un import).
+edizione e vivono solo nei dati importati. Senza import l'app mostra la
+**demo pubblica** di `data.js` (10 luoghi pubblici e famosi di Napoli), cosí
+chi apre il sito non trova una pagina vuota.
 
 ## Contenuti
 
@@ -14,7 +15,7 @@ ohn/
 ├── index.html          # pagina: header + barra admin + mappa + lista
 ├── style.css           # stile (dark, responsive fino a smartphone)
 ├── app.js              # logica: mappa, lista, filtro giornata, tour, import, esclusioni
-├── data.js             # vuoto di proposito (solo per un avvio SENZA import)
+├── data.js             # demo pubblica: 10 luoghi famosi di Napoli (usata senza import)
 ├── assets/             # miniature: ohn-<codice>.jpg dei luoghi importati
 └── _strumenti/         # utility di build (non pubblicate, innocue se caricate)
 ```
