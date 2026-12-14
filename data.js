@@ -1,7 +1,8 @@
-// DEMO PUBBLICA di «My OHN Tour»: 10 luoghi FAMOSI e PUBBLICI di Napoli,
+// DEMO PUBBLICA di «My OHN Tour»: 8 luoghi FAMOSI e PUBBLICI di Napoli,
 // scelti dalla lista dell'itinerario Open House Napoli 2026.
-// Scartati i luoghi privati (case, studi, condomini, atelier, alberghi) e
-// quelli non raggiungibili dal pubblico (cantieri, uffici, sottopassi).
+// Scartati i luoghi privati (case, studi, condomini, atelier, alberghi), i
+// percorsi guidati (Liberty al Vomero, Santa Lucia) e quelli non
+// raggiungibili dal pubblico (cantieri, uffici, sottopassi).
 // Serve a mostrare l'app a chi apre il sito dal curriculum, senza import.
 // I dati importati dall'utente hanno SEMPRE la priorità su questi.
 export const luoghi = [
@@ -42,15 +43,6 @@ export const luoghi = [
     lat: 40.84407, lon: 14.25284,
   },
   {
-    id: "21-liberty-al-vomero",
-    title: "LIBERTY AL VOMERO",
-    address: "Piazza Vanvitelli",
-    when: "Domenica 4 ottobre 10:30 > 12:00",
-    image: "assets/21-liberty-al-vomero.jpg",
-    url: "https://www.openhousenapoli.org/location/location.php?l=98",
-    lat: 40.84378, lon: 14.23160,
-  },
-  {
     id: "24-necropoli-neapolis",
     title: "NECROPOLI ELLENISTICA DI NEAPOLIS: TRACCE D'IDENTITÀ",
     address: "Via Santa Maria Antesaecula, 129",
@@ -76,15 +68,6 @@ export const luoghi = [
     image: "assets/27-palazzo-sanfelice.jpg",
     url: "https://www.openhousenapoli.org/location/location.php?l=168",
     lat: 40.85747, lon: 14.25239,
-  },
-  {
-    id: "28-santa-lucia-borgo",
-    title: "SANTA LUCIA, IL BORGO CHE HA PERSO IL MARE",
-    address: "Piazza Trieste e Trento",
-    when: "Sabato 3 ottobre 16:00 > 17:30",
-    image: "assets/28-santa-lucia-borgo.jpg",
-    url: "https://www.openhousenapoli.org/location/location.php?l=493",
-    lat: 40.83732, lon: 14.24845,
   },
   {
     id: "29-teatro-anticaglia",

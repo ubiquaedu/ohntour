@@ -5,7 +5,7 @@ Open House Napoli. **La fonte dei dati è l'IMPORT**: preferiti direttamente
 dal sito Open House (o dal file HTML «My tour» salvato dal browser). L'app
 non contiene riferimenti all'edizione: luoghi, date e orari cambiano a ogni
 edizione e vivono solo nei dati importati. Senza import l'app mostra la
-**demo pubblica** di `data.js` (10 luoghi pubblici e famosi di Napoli), cosí
+**demo pubblica** di `data.js` (8 luoghi pubblici e famosi di Napoli, senza percorsi guidati), cosí
 chi apre il sito non trova una pagina vuota.
 
 ## Contenuti
@@ -15,7 +15,7 @@ ohn/
 ├── index.html          # pagina: header + barra admin + mappa + lista
 ├── style.css           # stile (dark, responsive fino a smartphone)
 ├── app.js              # logica: mappa, lista, filtro giornata, tour, import, esclusioni
-├── data.js             # demo pubblica: 10 luoghi famosi di Napoli (usata senza import)
+├── data.js             # demo pubblica: 8 luoghi famosi di Napoli (usata senza import)
 ├── assets/             # miniature: ohn-<codice>.jpg dei luoghi importati
 └── _strumenti/         # utility di build (non pubblicate, innocue se caricate)
 ```
